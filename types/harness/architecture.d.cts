@@ -46,9 +46,10 @@ export function createChecker({ ts, root }: {
     violations: () => string[];
 };
 /**
- * Blanks comments and the contents of strings and templates without substitutions, keeping line breaks,
- * so that examples and user-facing texts do not look like code. The scanner runs without parsing, so a
- * regular expression literal is read as code; a backtick inside one is best written as \u0060.
+ * Blanks comments, the contents of strings, and the text parts of templates, keeping line breaks, so
+ * that examples and user-facing texts do not look like code; template substitutions stay code. The
+ * scanner runs without parsing, so a regular expression literal is read as code; a backtick inside one
+ * is best written as \u0060.
  * @param {{ ts: typeof import("typescript"), source: string }} options
  */
 export function executableSource({ ts, source }: {

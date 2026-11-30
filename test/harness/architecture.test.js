@@ -138,6 +138,13 @@ test("executable source blanks comments and strings but keeps lines", () => {
   assert.equal((code.match(/fetch/g) || []).length, 1);
 });
 
+test("executable source keeps template substitutions and the code after a template as code", () => {
+  const source = 'const a = `fetch ${b} fetch ${ { c: `fetch ${d}` }.c } fetch`;\nfetch(`x${y}`);\nconst e = "`";\nfetch();';
+  const code = architecture.executableSource({ ts, source });
+  assert.deepEqual(code.split("\n").map(line => (line.match(/fetch/g) || []).length), [0, 1, 0, 1]);
+  for (const name of ["b", "c:", "d", "y"]) assert.ok(code.includes(name), name);
+});
+
 test("results are printed and failures set the exit code", t => {
   /** @type {string[]} */
   const output = [];

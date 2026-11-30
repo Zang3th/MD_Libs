@@ -12,18 +12,31 @@ function slash(value) {
 }
 
 /**
- * Blanks comments and the contents of strings and templates without substitutions, keeping line breaks,
- * so that examples and user-facing texts do not look like code. The scanner runs without parsing, so a
- * regular expression literal is read as code; a backtick inside one is best written as \u0060.
+ * Blanks comments, the contents of strings, and the text parts of templates, keeping line breaks, so
+ * that examples and user-facing texts do not look like code; template substitutions stay code. The
+ * scanner runs without parsing, so a regular expression literal is read as code; a backtick inside one
+ * is best written as \u0060.
  * @param {{ ts: typeof import("typescript"), source: string }} options
  */
 function executableSource({ ts, source }) {
   const scanner = ts.createScanner(ts.ScriptTarget.ES2022, false, ts.LanguageVariant.Standard, source);
   const literals = new Set([ts.SyntaxKind.StringLiteral, ts.SyntaxKind.NoSubstitutionTemplateLiteral, ts.SyntaxKind.RegularExpressionLiteral,
+    ts.SyntaxKind.TemplateHead, ts.SyntaxKind.TemplateMiddle, ts.SyntaxKind.TemplateTail,
     ts.SyntaxKind.SingleLineCommentTrivia, ts.SyntaxKind.MultiLineCommentTrivia]);
+  // Brace depth at which each open substitution started. The scanner alone reads the `}` that closes a
+  // substitution as a brace, so it is rescanned as the continuation of its template.
+  /** @type {number[]} */
+  const substitutions = [];
+  let depth = 0;
   let result = "";
   let cursor = 0;
   for (let token = scanner.scan(); token !== ts.SyntaxKind.EndOfFileToken; token = scanner.scan()) {
+    if (token === ts.SyntaxKind.CloseBraceToken && substitutions.at(-1) === depth) {
+      substitutions.pop();
+      token = scanner.reScanTemplateToken(false);
+    } else if (token === ts.SyntaxKind.OpenBraceToken) depth++;
+    else if (token === ts.SyntaxKind.CloseBraceToken) depth--;
+    if (token === ts.SyntaxKind.TemplateHead || token === ts.SyntaxKind.TemplateMiddle) substitutions.push(depth);
     const start = scanner.getTokenPos();
     const end = scanner.getTextPos();
     result += source.slice(cursor, start);
