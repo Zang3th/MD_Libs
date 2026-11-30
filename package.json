@@ -1,6 +1,6 @@
 {
   "name": "@zang3th/md-libs",
-  "version": "0.4.0",
+  "version": "0.6.0-dev",
   "description": "Shared, tested application core for MD_Manager and MD_Calendar.",
   "license": "MIT",
   "author": "Tim Krueger (https://github.com/Zang3th)",

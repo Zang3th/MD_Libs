@@ -1,5 +1,102 @@
 # MD_Libs
 
+#Archived
+## Build und Grundgerüst
+
+#Version
+- 0.1.0
+
+#Date
+- 11.11.2026
+
+#Info
+Beide Apps bauen mit esbuild, MD_Libs existiert als Paket. Noch kein Code ausgelagert.
+
+### MD_Libs
+
+- [x] ~Repo anlegen => `@zang3th/md-libs`~
+- [x] ~Initialisieren => README.md, AGENTS.md~
+- [x] ~Harness: Lint, Typen, `node:test`, Coverage, CI auf drei Plattformen~
+- [x] ~`harness/build` (App bündeln, Module für Unit-Tests bündeln)~
+
+### MD_Calendar
+
+- [x] ~ES-Module + esbuild, `npm run build` / `verify`~
+- [x] ~SortableJS + dayjs über npm, `vendor/` bereinigen~
+- [x] ~Hinweis bei fehlendem Build, Architektur-Checker auf `import`-Pfade~
+- [x] ~Architecture, D8 + README aktualisieren~
+
+### MD_Manager
+
+- [x] ~ES-Module + esbuild, `npm run build` / `verify`~
+- [x] ~SortableJS über npm~
+- [x] ~Gemerkte Dateien bleiben erhalten, E2E + Baselines unverändert grün~
+- [x] ~README aktualisieren~
+
+#Archived
+## Applikationskern
+
+#Version
+- 0.2.0
+
+#Date
+- 11.11.2026
+
+#Info
+Logik ohne DOM: Undo, Speichern, Dateizugriff, Suche, Daten.
+
+### Undo und Speichern
+
+- [x] ~`core/history` + `core/controls`~
+- [x] ~`platform/storage` mit Vertragssuite + Fakes~
+- [x] ~`platform/handles` + `platform/startup`~
+- [x] ~`platform/session` (Speichern, externe Änderungen, Konflikte)~
+
+### Suche und Daten
+
+- [x] ~`core/search` + `core/inline` mit Differenztest gegen MD_Manager~
+- [x] ~`core/dates`~
+- [x] ~`core/text` + `core/markdown`, Calendar-Parser umstellen (Golden Files bitgleich)~
+
+### Integration
+
+- [x] ~MD_Calendar umstellen + doppelte Tests entfernen~
+- [x] ~MD_Manager umstellen, E2E + Baselines unverändert grün~
+
+#Archived
+## UI und Harness
+
+#Version
+- 0.3.0
+
+#Date
+- 11.11.2026
+
+#Info
+DOM-Bausteine mit puren Kernen und der gemeinsame Test-Harness.
+
+### UI
+
+- [x] ~`ui/notifications` + `ui/tooltips`~
+- [x] ~`platform/audio` (Arpeggio + Sweep-Duo als Presets)~
+- [x] ~`ui/keymap` (Kürzel als Daten) + `ui/dom`~
+- [x] ~`ui/sortable`~
+- [x] ~`ui/popover` (Platzierung schwebender Elemente)~
+
+### Harness
+
+- [x] ~Architektur-Checker, Icon-Test + ESLint-Config auslagern~
+
+### Integration
+
+- [x] ~MD_Calendar umstellen, CSS an die gemeinsame Struktur anpassen~
+- [x] ~MD_Manager umstellen, E2E + Baselines unverändert grün~
+
+### Release
+
+- [x] ~Zeilenbilanz messen~
+- [x] ~Docs + README aller drei Repos aktualisieren~
+
 ## Einheitliche Schnittstellen
 
 #Version
@@ -40,14 +137,14 @@
 - [x] ~README, Plan + AGENTS aktualisieren~
 - [x] ~Weitere Punkte in MD_Calendar + MD_Manager umstellen, E2E + Baselines unverändert grün~
 
-#Pin
+#Pinned
 ## App-Integration
 
 #Version
 - 0.5.0
 
 #Date
-- 12.11.2026 - TBD
+- 12.11.2026 - 30.11.2026
 
 ### Allgemeines
 
@@ -88,99 +185,14 @@
 - [x] ~`storage.ensurePermission` + `storage.probe` brauchen `window` (Timer), fragen immer zuerst, Option `query` entfällt~
 - [x] ~`session`: `saved` übergibt die geschriebenen Texte~
 
-#Archive
-# Archive
-
-## Build und Grundgerüst
+## Weiterentwicklung
 
 #Version
-- 0.1.0
+- 0.6.0
 
 #Date
-- 11.11.2026
+- TBD
 
-#Info
-Beide Apps bauen mit esbuild, MD_Libs existiert als Paket. Noch kein Code ausgelagert.
+### Allgemeines
 
-### MD_Libs
-
-- [x] ~Repo anlegen => `@zang3th/md-libs`~
-- [x] ~Initialisieren => README.md, AGENTS.md~
-- [x] ~Harness: Lint, Typen, `node:test`, Coverage, CI auf drei Plattformen~
-- [x] ~`harness/build` (App bündeln, Module für Unit-Tests bündeln)~
-
-### MD_Calendar
-
-- [x] ~ES-Module + esbuild, `npm run build` / `verify`~
-- [x] ~SortableJS + dayjs über npm, `vendor/` bereinigen~
-- [x] ~Hinweis bei fehlendem Build, Architektur-Checker auf `import`-Pfade~
-- [x] ~Architecture, D8 + README aktualisieren~
-
-### MD_Manager
-
-- [x] ~ES-Module + esbuild, `npm run build` / `verify`~
-- [x] ~SortableJS über npm~
-- [x] ~Gemerkte Dateien bleiben erhalten, E2E + Baselines unverändert grün~
-- [x] ~README aktualisieren~
-
-## Applikationskern
-
-#Version
-- 0.2.0
-
-#Date
-- 11.11.2026
-
-#Info
-Logik ohne DOM: Undo, Speichern, Dateizugriff, Suche, Daten.
-
-### Undo und Speichern
-
-- [x] ~`core/history` + `core/controls`~
-- [x] ~`platform/storage` mit Vertragssuite + Fakes~
-- [x] ~`platform/handles` + `platform/startup`~
-- [x] ~`platform/session` (Speichern, externe Änderungen, Konflikte)~
-
-### Suche und Daten
-
-- [x] ~`core/search` + `core/inline` mit Differenztest gegen MD_Manager~
-- [x] ~`core/dates`~
-- [x] ~`core/text` + `core/markdown`, Calendar-Parser umstellen (Golden Files bitgleich)~
-
-### Integration
-
-- [x] ~MD_Calendar umstellen + doppelte Tests entfernen~
-- [x] ~MD_Manager umstellen, E2E + Baselines unverändert grün~
-
-## UI und Harness
-
-#Version
-- 0.3.0
-
-#Date
-- 11.11.2026
-
-#Info
-DOM-Bausteine mit puren Kernen und der gemeinsame Test-Harness.
-
-### UI
-
-- [x] ~`ui/notifications` + `ui/tooltips`~
-- [x] ~`platform/audio` (Arpeggio + Sweep-Duo als Presets)~
-- [x] ~`ui/keymap` (Kürzel als Daten) + `ui/dom`~
-- [x] ~`ui/sortable`~
-- [x] ~`ui/popover` (Platzierung schwebender Elemente)~
-
-### Harness
-
-- [x] ~Architektur-Checker, Icon-Test + ESLint-Config auslagern~
-
-### Integration
-
-- [x] ~MD_Calendar umstellen, CSS an die gemeinsame Struktur anpassen~
-- [x] ~MD_Manager umstellen, E2E + Baselines unverändert grün~
-
-### Release
-
-- [x] ~Zeilenbilanz messen~
-- [x] ~Docs + README aller drei Repos aktualisieren~
+### Bugs und Verbesserungen
